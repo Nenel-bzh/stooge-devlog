@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>STOOGE devlog 2026-W51: The Axeman turns east</title><meta property="og:title" content="The Axeman turns east"><meta property="og:description" content="The Axeman can now face a second way: east joins south, both rigs are built from a description of the unit instead of by hand, and he learned to fall. Under the hood the game&#x27;s simulation core went in, the road to the first proof of concept was mapped into twelve epics, and STOOGE officially became a game for friends rather than for a store."><meta property="og:type" content="article"><meta property="og:url" content="https://devlog.lionelledain.com/2026-W51/"><meta property="og:image" content="https://devlog.lionelledain.com/2026-W51/media/axeman_two_views_poster.png"><meta name="twitter:card" content="summary_large_image"><style>:root {
+  --bg: #13161b; --card: #1c2027; --card-2: #232831; --line: #343a45;
+  --ink: #ece6d8; --ink-2: #b4ac9c; --ink-3: #857e70;
+  --gold: #e0a83e; --gold-2: #8a6a2e; --scope: #6f7683;
+  --done: #7fb069; --doing: #e0a83e; --todo: #857e70;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 40px 20px 64px; }
+a { color: var(--gold); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; line-height: 1.2; margin: 0; }
+
+header.mast { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 28px; }
+.kicker { color: var(--gold); letter-spacing: .14em; text-transform: uppercase; font-size: 13px; font-weight: 600; }
+.mast h1 { font-size: 40px; margin: 8px 0 10px; }
+.meta { color: var(--ink-3); font-size: 14px; }
+.summary { font-size: 19px; color: var(--ink); margin: 18px 0 0; max-width: 70ch; }
+
+section { margin: 40px 0; }
+section > h2 { font-size: 24px; margin-bottom: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+
+/* milestone */
+.ms-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.ms-head h3 { font-size: 22px; }
+.ms-due { color: var(--ink-2); font-size: 14px; }
+.hero { display: flex; gap: 28px; flex-wrap: wrap; margin: 18px 0 8px; }
+.hero div { min-width: 120px; }
+.hero b { display: block; font-size: 34px; font-family: Georgia, serif; }
+.hero span { color: var(--ink-2); font-size: 13px; }
+.track { position: relative; height: 12px; background: var(--card-2); border-radius: 6px; margin: 14px 0 6px; }
+.track .fill { position: absolute; inset: 0 auto 0 0; background: var(--gold); border-radius: 6px; }
+.track .time { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--ink); }
+.track-legend { display: flex; justify-content: space-between; color: var(--ink-3); font-size: 12px; }
+.ms-note { margin: 16px 0 0; color: var(--ink); }
+
+.epics { margin-top: 22px; display: grid; gap: 12px; }
+.epic { display: grid; grid-template-columns: 200px 1fr 140px; gap: 12px; align-items: center; font-size: 14px; }
+.epic .bar { height: 8px; background: var(--card-2); border-radius: 4px; display: flex; overflow: hidden; }
+.epic .bar i { display: block; height: 100%; }
+.epic .bar .old { background: var(--gold-2); }
+.epic .bar .new { background: var(--gold); margin-left: 2px; }
+.epic .num { text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.epic .num em { color: var(--gold); font-style: normal; }
+.key { color: var(--ink-3); font-size: 12px; margin-top: 8px; }
+.key i { display: inline-block; width: 10px; height: 8px; border-radius: 2px; margin: 0 4px 0 10px; }
+
+.criteria { list-style: none; padding: 0; margin: 22px 0 0; }
+.criteria li { display: grid; grid-template-columns: 112px 1fr; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.criteria .st { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 7px; height: 24px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; flex: none; }
+.done .dot { background: currentColor; }
+.in_progress .dot { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.st.done { color: var(--done); } .st.in_progress { color: var(--doing); } .st.not_started { color: var(--todo); }
+.criteria small { display: block; color: var(--ink-3); }
+
+.chart { margin-top: 22px; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart text { fill: var(--ink-3); font-size: 11px; font-family: system-ui, sans-serif; }
+.chart .lbl { fill: var(--ink-2); }
+.chart details { color: var(--ink-3); font-size: 13px; margin-top: 6px; }
+.chart table { border-collapse: collapse; margin-top: 6px; }
+.chart td, .chart th { padding: 2px 12px 2px 0; text-align: left; font-variant-numeric: tabular-nums; }
+
+/* highlights */
+.hl { margin: 0 0 36px; }
+.hl figure { margin: 0 0 14px; }
+.hl video, .hl img { width: 100%; border-radius: 10px; display: block; background: #000; border: 1px solid var(--line); }
+.hl figcaption { color: var(--ink-3); font-size: 13px; margin-top: 6px; }
+.hl h3 { font-size: 22px; margin-bottom: 6px; }
+.hl .tag { color: var(--gold); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; }
+.hl p { margin: 6px 0; max-width: 70ch; }
+.hl .refs { font-size: 13px; color: var(--ink-3); }
+
+/* numbers */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.tile b { display: block; font-size: 28px; font-family: Georgia, serif; }
+.tile span { color: var(--ink-2); font-size: 13px; }
+
+ul.plain { padding-left: 20px; margin: 0; }
+ul.plain li { margin: 6px 0; }
+.note { color: var(--ink-2); font-style: italic; }
+footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px; color: var(--ink-3); font-size: 13px; }
+
+@media (max-width: 600px) {
+  .mast h1 { font-size: 30px; }
+  .epic { grid-template-columns: 1fr auto; }
+  .epic .bar { grid-column: 1 / -1; grid-row: 2; }
+  .criteria li { grid-template-columns: 1fr; gap: 2px; }
+}
+</style></head><body><div class="wrap"><a class="meta" href="../">← All issues</a>
+<header class="mast"><div class="kicker">STOOGE devlog · issue 1</div><h1>The Axeman turns east</h1><div class="meta">7 Dec 2026 – 14 Dec 2026 · 2026-W51</div><p class="summary">The Axeman can now face a second way: east joins south, both rigs are built from a description of the unit instead of by hand, and he learned to fall. Under the hood the game&#x27;s simulation core went in, the road to the first proof of concept was mapped into twelve epics, and STOOGE officially became a game for friends rather than for a store.</p></header>
+
+<section id="highlights"><h2>This week</h2><article class="hl"><figure><video src="media/axeman_two_views.mp4" poster="media/axeman_two_views_poster.png" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>South (left) and east (right): idle, walk, attack, death, straight from the baked frames</figcaption></figure><div class="tag">Content</div><h3>Two directions, one Axeman</h3><p>The Axeman now idles, walks, swings and falls while facing east as well as south. Each direction has its own attack: east is an overhead chop, south brings the axe down straight at the camera. The fall still slips out of its frame at the bottom; that is fixed for next week.</p><p>The rigs (the skeleton the painted parts hang on) are now built automatically from a single description of the unit, so the next six directions should be faster. Two hundred of them on screen still render in under 4 ms a frame on a laptop.</p><p class=refs><a href="https://github.com/Nenel-bzh/stooge/issues/11">#11</a> <a href="https://github.com/Nenel-bzh/stooge/issues/49">#49</a></p></article><article class="hl"><figure><img src="media/turnaround_c.jpg" alt="Turnaround concept, five angles" loading="lazy"><figcaption>Turnaround concept, five angles</figcaption></figure><figure><img src="media/axeman_e_parts.jpg" alt="East-view parts sheet, before cutting" loading="lazy"><figcaption>East-view parts sheet, before cutting</figcaption></figure><div class="tag">Content</div><h3>From turnaround to parts</h3><p>To paint the east view, the Axeman first got a turnaround: the same warrior seen from five angles, to keep him consistent all the way round. The side view was then split into separate body parts, ready to be rigged and animated.</p><p class=refs><a href="https://github.com/Nenel-bzh/stooge/issues/11">#11</a></p></article><article class="hl"><div class="tag">Docs</div><h3>A game for friends</h3><p>STOOGE will not go on sale. The goal is to finish it and share it with friends, so the last two milestones are now called Friends build and Finished game. Store pages, Steam networking and early-access plans came out of the documents, and the design docs in the repo were brought back in line with the masters.</p></article></section>
+
+<section id="milestone"><h2>Road to M1</h2><div class="card">
+  <div class="ms-head"><h3>M1 Proof of concept</h3>
+    <span class="ms-due">due 31 Mar 2027 · 107 days left · <a href="https://github.com/Nenel-bzh/stooge/milestone/2">GitHub milestone</a></span></div>
+  <div class="hero">
+    <div><b>15%</b><span>of the work done (8 of 53 tasks)</span></div>
+    <div><b>2%</b><span>of the time used, ahead of pace</span></div>
+    <div><b>3</b><span>tasks finished this week</span></div>
+    <div><b>0/7</b><span>exit goals met</span></div>
+  </div>
+  <div class="track" role="img" aria-label="15% done, 2% of time used">
+    <div class="fill" style="width:15.1%"></div><div class="time" style="left:1.8%"></div></div>
+  <div class="track-legend"><span>Bar: work done · line: today</span><span>12 Dec 2026 → 31 Mar 2027</span></div>
+  <p class="ms-note">8 of 53 tasks are done (15%) with 2% of the time gone, so the numbers say ahead. That flatters us a little: five of the eight are set-up work in Dev tooling, and the Archetype pipeline, the biggest epic, has 2 of 17 done.</p>
+  
+  <div class="epics"><div class="epic"><div><a href="https://github.com/Nenel-bzh/stooge/issues/57">Archetype pipeline</a></div><div class="bar" title="#11 STO-11 Axeman cut-out workflow test: 1 direction, idle/walk/attack, 200 on screen"><i class="old" style="width:5.9%"></i><i class=new style=width:5.9%></i></div><div class="num">2/17 <em>+1</em></div></div><div class="epic"><div><a href="https://github.com/Nenel-bzh/stooge/issues/59">Building pipeline</a></div><div class="bar" title=""><i class="old" style="width:0.0%"></i></div><div class="num">0/2</div></div><div class="epic"><div><a href="https://github.com/Nenel-bzh/stooge/issues/62">Map pipeline</a></div><div class="bar" title=""><i class="old" style="width:0.0%"></i></div><div class="num">0/6</div></div><div class="epic"><div><a href="https://github.com/Nenel-bzh/stooge/issues/68">Core prototype</a></div><div class="bar" title="#104 STO-104 Deterministic simulation"><i class="old" style="width:0.0%"></i><i class=new style=width:11.1%></i></div><div class="num">1/9 <em>+1</em></div></div><div class="epic"><div><a href="https://github.com/Nenel-bzh/stooge/issues/75">Tests and bug safety net</a></div><div class="bar" title=""><i class="old" style="width:0.0%"></i></div><div class="num">0/4</div></div><div class="epic"><div><a href="https://github.com/Nenel-bzh/stooge/issues/77">Dev tooling: agents and cost tracking</a></div><div class="bar" title="#119 STO-119 Add /sync command for post-merge cleanup"><i class="old" style="width:66.7%"></i><i class=new style=width:16.7%></i></div><div class="num">5/6 <em>+1</em></div></div><div class="epic"><div><a href="https://github.com/Nenel-bzh/stooge/issues/87">Movement and vision</a></div><div class="bar" title=""><i class="old" style="width:0.0%"></i></div><div class="num">0/1</div></div><div class="epic"><div><a href="https://github.com/Nenel-bzh/stooge/issues/88">Controls</a></div><div class="bar" title=""><i class="old" style="width:0.0%"></i></div><div class="num">0/3</div></div><div class="epic"><div><a href="https://github.com/Nenel-bzh/stooge/issues/89">Combat</a></div><div class="bar" title=""><i class="old" style="width:0.0%"></i></div><div class="num">0/2</div></div><div class="epic"><div><a href="https://github.com/Nenel-bzh/stooge/issues/90">Units and roster</a></div><div class="bar" title=""><i class="old" style="width:0.0%"></i></div><div class="num">0/1</div></div><div class="epic"><div><a href="https://github.com/Nenel-bzh/stooge/issues/92">Buildings and tech</a></div><div class="bar" title=""><i class="old" style="width:0.0%"></i></div><div class="num">0/1</div></div><div class="epic"><div><a href="https://github.com/Nenel-bzh/stooge/issues/103">Release and platforms</a></div><div class="bar" title=""><i class="old" style="width:0.0%"></i></div><div class="num">0/1</div></div></div><div class="key">Bars: sub-issues done<i style="background:var(--gold-2)"></i>before<i style="background:var(--gold)"></i>this week</div>
+  <ul class="criteria"><li><span class="st in_progress"><i class="dot"></i>In progress</span><span>One unit goes through the archetype director in all 8 directions, with only validation at the checkpoints<small>2 of 8 directions (south, east) now rigged from data and baked; the director itself is not built yet</small></span></li><li><span class="st not_started"><i class="dot"></i>Not started</span><span>One building is made</span></li><li><span class="st not_started"><i class="dot"></i>Not started</span><span>One tile set is made and assembled into a small test map</span></li><li><span class="st not_started"><i class="dot"></i>Not started</span><span>On that map you select, move and attack, and the building spawns units</span></li><li><span class="st not_started"><i class="dot"></i>Not started</span><span>Replaying the same recorded inputs twice gives the same result</span></li><li><span class="st not_started"><i class="dot"></i>Not started</span><span>A Windows build runs on a second PC</span></li><li><span class="st not_started"><i class="dot"></i>Not started</span><span>Every bug found is in GitHub<small>Tests and bug safety net epic: 0 of 4 tasks done; no bugs filed yet</small></span></li></ul>
+</div></section>
+
+<section id="cost"><h2>What it costs</h2>
+  <div class="tiles"><div class="tile"><b>$25.87</b><span>total so far · 84.6 M tokens · 16 sessions</span></div><div class="tile"><b>$11.73</b><span>this week · 39.2 M tokens · 5 sessions</span></div><div class="tile"><b>$12.95</b><span>M1 so far · 42.4 M tokens</span></div><div class="tile"><b>$1.62</b><span>per finished M1 task · 5.3 M tokens</span></div></div>
+  <p class="ms-note">The week used about $11.73 of AI time, most of it on the Axeman pipeline ($8.42). M1 has cost $12.95 so far, about $1.62 per finished task; a forecast for the whole milestone comes once 10 tasks are done.</p>
+  <div class="card" style="margin-top:14px"><div class="epics" style="margin-top:0"><div class="epic"><div>M1 Proof of concept</div><div class="bar"><i class="old" style="width:100.0%"></i></div><div class="num">$12.95 · 42.4 M</div></div><div class="epic"><div>M0 Conception</div><div class="bar"><i class="old" style="width:91.1%"></i></div><div class="num">$11.80 · 39.9 M</div></div><div class="epic"><div>(no issue)</div><div class="bar"><i class="old" style="width:8.6%"></i></div><div class="num">$1.12 · 2.2 M</div></div></div>
+  <p class="meta" style="margin:14px 0 4px">This week by task</p><ul class="plain meta"><li>Axeman cut-out workflow test: 1 direction, idle/walk/attack, 200 on screen: $8.42, 29.6 M tokens</li><li>Deterministic simulation: $2.75, 8.2 M tokens</li><li>Add /sync command for post-merge cleanup: $0.56, 1.4 M tokens</li></ul></div>
+  <p class="meta">All tokens so far: 247 k input, 524 k output, 81.1 M read from cache, 2.8 M written to cache. Cache reads are most of the count but the cheapest part.</p>
+  <p class="meta">Estimated from Claude Code token use at API list prices (price table of 2026-11-20); not an invoice. Chat sessions are not counted, and the latest coding session is counted one session late.</p>
+</section>
+<section id="also"><h2>Also this week</h2><ul class="plain"><li>The simulation core is in: the game now advances in fixed steps with whole-number maths, the base for both players&#x27; games staying in sync online.</li><li>The proof-of-concept milestone was broken down into twelve epics and about fifty tasks on GitHub (83 issues opened this week).</li><li>The baker now only rewrites a sprite sheet when it really changed, with a small pixel tolerance so the desktop and the laptop agree.</li><li>A baking bug is fixed: attacks no longer inherit the legs of the last walk frame.</li><li>A new clean-up command tidies branches after each merge.</li></ul></section>
+<section id="numbers"><h2>By the numbers</h2><div class="tiles"><div class="tile"><b>9</b><span>commits</span></div><div class="tile"><b>182</b><span>files touched</span></div><div class="tile"><b>5</b><span>issues closed</span></div><div class="tile"><b>9</b><span>pull requests merged</span></div><div class="tile"><b>0/1</b><span>bugs fixed / found</span></div><div class="tile"><b>0</b><span>bugs still open</span></div></div><p class=meta>Commits by loop: Content 3, Tooling 3, Docs 2, Feature 1</p></section>
+<section id="next"><h2>Next week</h2><ul class="plain"><li>A standard human rig for the rig library, the base for every unit.</li><li>The remaining Axeman directions, with three of the eight mirrored.</li><li>The test gym, where a finished unit can be checked in game.</li></ul></section>
+<footer>Made by an agent from the repo history of <a href="https://github.com/Nenel-bzh/stooge">Nenel-bzh/stooge</a> on 2026-12-19.</footer></div></body></html>
