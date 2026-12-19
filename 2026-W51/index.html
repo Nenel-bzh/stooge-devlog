@@ -92,7 +92,27 @@ footer { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 16px;
   .epic .bar { grid-column: 1 / -1; grid-row: 2; }
   .criteria li { grid-template-columns: 1fr; gap: 2px; }
 }
-</style></head><body><div class="wrap"><a class="meta" href="../">← All issues</a>
+
+/* devlog site menu */
+#devlog-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  font-size: 14px; padding-bottom: 14px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+#devlog-nav .nav-home { color: var(--ink); font-family: Georgia, serif; font-weight: 700; font-size: 17px; }
+#devlog-nav .nav-links { display: flex; gap: 16px; align-items: center; }
+.nav-archive { position: relative; }
+.nav-archive summary { cursor: pointer; color: var(--gold); list-style: none; }
+.nav-archive summary::after { content: " ▾"; }
+.nav-archive summary::-webkit-details-marker { display: none; }
+.nav-archive ul { position: absolute; right: 0; top: 28px; z-index: 10; width: min(380px, 90vw); max-height: 60vh;
+  overflow: auto; margin: 0; padding: 8px; list-style: none; background: var(--card); border: 1px solid var(--line);
+  border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.nav-archive li a { display: block; padding: 8px 10px; border-radius: 6px; color: var(--ink); }
+.nav-archive li a:hover, .nav-archive li a[aria-current] { background: var(--card-2); text-decoration: none; }
+.nav-archive li span { display: block; color: var(--ink-3); font-size: 12px; }
+.nav-archive .nav-all { display: none; }
+.archive-month { margin: 28px 0 8px; color: var(--ink-2); font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+.archive-row { display: grid; grid-template-columns: 90px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.archive-row .n { color: var(--ink-3); font-size: 14px; }
+</style><script src="/nav.js" defer></script></head><body><div class="wrap"><nav id="devlog-nav"><a class="nav-home" href="/">STOOGE devlog</a><span class="nav-links"><a href="/archive/">Archive</a></span></nav>
 <header class="mast"><div class="kicker">STOOGE devlog · issue 1</div><h1>The Axeman turns east</h1><div class="meta">7 Dec 2026 – 14 Dec 2026 · 2026-W51</div><p class="summary">The Axeman can now face a second way: east joins south, both rigs are built from a description of the unit instead of by hand, and he learned to fall. Under the hood the game&#x27;s simulation core went in, the road to the first proof of concept was mapped into twelve epics, and STOOGE officially became a game for friends rather than for a store.</p></header>
 
 <section id="highlights"><h2>This week</h2><article class="hl"><figure><video src="media/axeman_two_views.mp4" poster="media/axeman_two_views_poster.png" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>South (left) and east (right): idle, walk, attack, death, straight from the baked frames</figcaption></figure><div class="tag">Content</div><h3>Two directions, one Axeman</h3><p>The Axeman now idles, walks, swings and falls while facing east as well as south. Each direction has its own attack: east is an overhead chop, south brings the axe down straight at the camera. The fall still slips out of its frame at the bottom; that is fixed for next week.</p><p>The rigs (the skeleton the painted parts hang on) are now built automatically from a single description of the unit, so the next six directions should be faster. Two hundred of them on screen still render in under 4 ms a frame on a laptop.</p><p class=refs><a href="https://github.com/Nenel-bzh/stooge/issues/11">#11</a> <a href="https://github.com/Nenel-bzh/stooge/issues/49">#49</a></p></article><article class="hl"><figure><img src="media/turnaround_c.jpg" alt="Turnaround concept, five angles" loading="lazy"><figcaption>Turnaround concept, five angles</figcaption></figure><figure><img src="media/axeman_e_parts.jpg" alt="East-view parts sheet, before cutting" loading="lazy"><figcaption>East-view parts sheet, before cutting</figcaption></figure><div class="tag">Content</div><h3>From turnaround to parts</h3><p>To paint the east view, the Axeman first got a turnaround: the same warrior seen from five angles, to keep him consistent all the way round. The side view was then split into separate body parts, ready to be rigged and animated.</p><p class=refs><a href="https://github.com/Nenel-bzh/stooge/issues/11">#11</a></p></article><article class="hl"><div class="tag">Docs</div><h3>A game for friends</h3><p>STOOGE will not go on sale. The goal is to finish it and share it with friends, so the last two milestones are now called Friends build and Finished game. Store pages, Steam networking and early-access plans came out of the documents, and the design docs in the repo were brought back in line with the masters.</p></article></section>
