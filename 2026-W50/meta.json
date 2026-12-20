@@ -1,5 +1,5 @@
 {
-  "week": "2026-W51",
+  "week": "2026-W50",
   "title": "The Axeman turns east",
   "summary": "The Axeman can now face a second way: east joins south, both rigs are built from a description of the unit instead of by hand, and he learned to fall. Under the hood the game's simulation core went in, the road to the first proof of concept was mapped into twelve epics, and STOOGE officially became a game for friends rather than for a store.",
   "since": "2026-12-07",
